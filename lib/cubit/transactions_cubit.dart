@@ -4,6 +4,49 @@ import 'package:eticket_wisata/models/transaction_model.dart';
 class TransactionsCubit extends Cubit<List<TransactionModel>> {
   TransactionsCubit() : super([]);
 
+  /// Mengubah qty transaksi berdasarkan slug
+  void incrementQty(TransactionModel data) {
+    // Salin state lama agar tetap immutable
+    final newList = List<TransactionModel>.from(state);
+
+    // Cek apakah item sudah ada di daftar
+    final index = newList.indexWhere((item) => item.slug == data.slug);
+
+    final current = newList[index];
+    newList[index] = TransactionModel(
+      title: current.title,
+      slug: current.slug,
+      qty: current.qty + 1,
+      price: current.price,
+    );
+
+    // Emit list baru ke state Cubit
+    emit(newList);
+  }
+
+  /// Mengubah qty transaksi berdasarkan slug
+  void decrementQty(TransactionModel data) {
+    // Salin state lama agar tetap immutable
+    final newList = List<TransactionModel>.from(state);
+
+    // Cek apakah item sudah ada di daftar
+    final index = newList.indexWhere((item) => item.slug == data.slug);
+
+    if (newList[index].qty == 1) {
+      return emit(newList);
+    }
+    final current = newList[index];
+    newList[index] = TransactionModel(
+      title: current.title,
+      slug: current.slug,
+      qty: current.qty - 1,
+      price: current.price,
+    );
+
+    // Emit list baru ke state Cubit
+    emit(newList);
+  }
+
   /// Menambah atau menghapus transaksi berdasarkan slug (toggle)
   void setTransaction(TransactionModel data) {
     final existingIndex = state.indexWhere((item) => item.slug == data.slug);
@@ -17,22 +60,6 @@ class TransactionsCubit extends Cubit<List<TransactionModel>> {
       // Jika belum ada → tambahkan
       newList.add(data);
     }
-
-    emit(newList);
-  }
-
-  /// Mengubah qty transaksi berdasarkan slug
-  void updateQty(String slug, int newQty) {
-    final newList = state.map((item) {
-      if (item.slug == slug) {
-        return TransactionModel(
-          title: item.title,
-          slug: item.slug,
-          qty: newQty,
-        );
-      }
-      return item;
-    }).toList();
 
     emit(newList);
   }

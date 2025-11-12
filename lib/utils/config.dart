@@ -32,7 +32,7 @@ const List<TouristData> ticketsData = [
     title: "Dewasa Libur Khusus",
     slug: "adult-holiday",
     isWeekend: false,
-    price: 10000,
+    price: 20000,
   ),
   TouristData(
     title: "Anak-anak Libur Khusus",
@@ -44,7 +44,7 @@ const List<TouristData> ticketsData = [
     title: "Mancanegara",
     slug: "international_tourist",
     isWeekend: false,
-    price: 10000,
+    price: 20000,
   ),
   TouristData(
     title: "Dispensasi",

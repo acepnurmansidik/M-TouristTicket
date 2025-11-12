@@ -74,7 +74,7 @@ class TicketItem extends StatelessWidget {
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      formatRupiah(data.price),
+                      formatRupiah(isWeekend(data)),
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: medium,
